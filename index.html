@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DrowsyNet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#242124;--mute:#7C7275;--ivory:#FFF9F4;--cta:#E15B70;--ease:cubic-bezier(.2,.8,.2,1);--sh:0 20px 60px rgba(111,54,67,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden;background:#D88D9B}
+body{margin:0;font-family:'Manrope',sans-serif;color:var(--ink);line-height:1.7;font-size:15px;min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(circle at 15% 20%,rgba(255,205,216,.8),transparent 40%),radial-gradient(circle at 80% 30%,rgba(247,181,194,.6),transparent 38%),linear-gradient(135deg,#C97888 0%,#D88D9B 50%,#E1A3AD 100%);
+ background-attachment:fixed;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+ animation:come .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes come{from{opacity:0;transform:translateY(15px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+.atmos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);animation:float 12s ease-in-out infinite}
+.b1{width:520px;height:520px;background:#F7DDE1;opacity:.55;left:-120px;top:10%}
+.b2{width:460px;height:460px;background:#FFF9F4;opacity:.35;right:-100px;top:40%;animation-duration:14s}
+.b3{width:560px;height:560px;background:#E3A0AD;opacity:.6;left:30%;bottom:-200px;animation-duration:9s}
+@keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-18px,0)}}
+.fl{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 12px 18px rgba(111,54,67,.18))}
+.wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:32px 0}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:500;color:var(--ivory);letter-spacing:-.02em}
+.brand i{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.5)}
+nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+nav a{position:relative;color:var(--ivory);text-decoration:none;font-size:14px;padding:6px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#F6A5B4;transform:scaleX(0);transition:transform .35s var(--ease)}
+nav a:hover::after,nav a.on::after{transform:scaleX(1)}
+.glass{background:rgba(255,255,255,.22);backdrop-filter:blur(28px) saturate(120%);-webkit-backdrop-filter:blur(28px) saturate(120%);border:1px solid rgba(255,255,255,.35);border-radius:28px;box-shadow:var(--sh);transition:transform .4s var(--ease),background .4s,box-shadow .4s,border-color .4s}
+.glass:hover{transform:translateY(-4px);background:rgba(255,255,255,.28);box-shadow:0 25px 70px rgba(100,40,55,.14);border-color:rgba(255,255,255,.5)}
+.dark{background:#211F20;color:var(--ivory);border-radius:20px;padding:28px;transition:transform .4s var(--ease),background .4s}
+.dark:hover{transform:translateY(-3px);background:#2b2829}
+.ivory{background:var(--ivory);border-radius:28px;padding:28px;box-shadow:var(--sh);transition:transform .4s var(--ease)}
+.ivory:hover{transform:translateY(-4px)}
+.lab{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.light .lab,.glass .lab{color:rgba(255,249,244,.75)}
+h1{font-weight:300;font-size:clamp(52px,8vw,96px);line-height:.92;letter-spacing:-.055em;margin:0;color:var(--ivory)}
+h1 em{font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:-.02em}
+h2{font-weight:300;font-size:clamp(36px,5vw,56px);line-height:1;letter-spacing:-.045em;margin:0 0 12px}
+h3{font-weight:400;font-size:24px;letter-spacing:-.02em;margin:0 0 8px}
+.big{font-size:70px;line-height:.85;font-weight:300;letter-spacing:-.06em}
+.big span{color:#C9C0C2}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 28px;border-radius:999px;border:none;background:var(--cta);color:#FFF8F8;font:600 13px 'Manrope',sans-serif;cursor:pointer;box-shadow:0 8px 25px rgba(225,91,112,.2);transition:transform .22s var(--ease),box-shadow .22s,filter .22s}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 30px rgba(225,91,112,.28);filter:saturate(1.1) brightness(1.03)}
+.btn:active{transform:scale(.96);transition-duration:.12s}
+.btn.ghost{background:rgba(255,255,255,.25);color:var(--ivory);box-shadow:none;border:1px solid rgba(255,255,255,.4)}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start;margin-top:24px}
+.title{grid-column:1/9;margin-bottom:8px}
+.title p{max-width:440px;color:var(--ivory);opacity:.9;margin:24px 0 0}
+.monitor{grid-column:1/9;padding:28px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.cam{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:rgba(36,33,36,.25)}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:saturate(.85) contrast(.95) sepia(.12)}
+.cam .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--ivory);padding:24px}
+.ctrl{display:flex;flex-direction:column;gap:20px;color:var(--ivory)}
+.field{border-bottom:1px solid rgba(217,79,104,.4);padding:4px 0 2px;transition:box-shadow .25s,border-color .25s}
+.field:focus-within{border-color:#D94F68;box-shadow:0 8px 14px -10px rgba(217,79,104,.8)}
+.field input{width:100%;background:rgba(255,255,255,.1);border:none;outline:none;color:var(--ivory);font:400 15px 'Manrope',sans-serif;padding:4px 0}
+.consent{font-size:12px;opacity:.85}
+.consent label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.consent input{accent-color:#E15B70;margin-top:4px}
+.monitor{grid-row:2}.charts{grid-row:3}.stat{grid-column:9/13;grid-row:2/4;margin-top:150px;margin-left:-24px;z-index:3;padding:28px;background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,180,195,.3));overflow:hidden;position:relative}
+.stat::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 48%,transparent 60%);pointer-events:none}
+.chip{width:34px;height:26px;border-radius:6px;background:linear-gradient(135deg,#f3d36b,#d9a93a);margin-bottom:24px}
+#state{font-size:48px;font-weight:300;letter-spacing:-.05em;line-height:1;color:var(--ivory);margin:6px 0 16px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:14px;color:var(--ivory)}
+.mini b{display:block;font-weight:400;font-size:22px;letter-spacing:-.03em}
+#status{font-size:12px;color:var(--ivory);opacity:.85;margin-top:16px}
+.charts{grid-column:2/10;padding:24px 28px;margin-top:8px;color:var(--ivory)}
+.charts canvas{width:100%;height:110px;display:block}
+.sec{padding:110px 0 0;position:relative}
+.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:40px}
+.c1{grid-column:1/6}.c2{grid-column:6/9;margin-top:60px}.c3{grid-column:9/13;margin-top:20px}
+.card{padding:28px;color:var(--ivory)}
+.card p{margin:0;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-weight:500;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 6px}
+td{padding:10px 6px;border-top:1px solid rgba(36,33,36,.08)}
+.res{grid-column:1/8}.res2{grid-column:8/13;margin-top:70px}
+footer{padding:120px 0 60px;text-align:center;color:var(--ivory);font-size:12px;position:relative;z-index:2}
+.rv{opacity:0;transform:translateY(35px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.glass.rv.in:hover{transform:translateY(-4px)}
+@media(max-width:860px){
+ nav{flex-direction:column;gap:16px;align-items:flex-start}nav ul{gap:18px;flex-wrap:wrap}
+ .title,.monitor,.stat,.charts,.c1,.c2,.c3,.res,.res2{grid-column:1/-1}
+ .monitor{grid-template-columns:1fr}.stat{margin:0 0 0 24px}.monitor,.charts,.stat{grid-row:auto}.c2{margin-top:0}.c3{margin-top:0}.res2{margin-top:0}
+ .big{font-size:56px}.cols,.hero{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+a.btn{text-decoration:none}
+nav a.brand::after{display:none}
+nav a.on{font-weight:500}
+.glass td{color:var(--ivory);border-color:rgba(255,255,255,.25)}
+.glass th{color:rgba(255,249,244,.75)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:40px 0 24px}
+.sum .ivory:nth-child(2){margin-top:36px}
+.tbl{padding:24px 28px;overflow-x:auto;color:var(--ivory)}
+.empty{color:var(--ivory);text-align:center;padding:40px 0}
+.row-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--ivory);opacity:.8}
+.wide{max-width:760px}
+@media(max-width:860px){.sum{grid-template-columns:1fr}.sum .ivory:nth-child(2){margin-top:0}}
+
+.view[hidden]{display:none}
+@media(max-width:860px){.fl{opacity:.45!important}}
+.view:not([hidden]){animation:come .7s cubic-bezier(.16,1,.3,1) both}
+footer a{margin:0 4px}
+
+
+/* ============ LIVING LAYER: ambient background, depth, glass, motion ============ */
+body{background:radial-gradient(circle at 15% 20%,rgba(255,210,220,.75),transparent 38%),radial-gradient(circle at 80% 25%,rgba(245,175,192,.55),transparent 40%),radial-gradient(circle at 50% 80%,rgba(255,230,235,.35),transparent 45%),linear-gradient(135deg,#C97888,#D88D9B 50%,#E1A3AD);background-attachment:fixed;animation:fadein .9s both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.view:not([hidden]){animation:come .7s cubic-bezier(.16,1,.3,1) backwards}
+.atmos{inset:-25vh 0;z-index:0}
+.blob{animation-name:drift2,breathe;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.b1{--o:.3;animation-duration:13s,7s}.b2{--o:.22;animation-duration:15s,8s}.b3{--o:.32;animation-duration:9s,6s}
+.b4{width:420px;height:420px;background:#fff;left:55%;top:8%;--o:.2;animation-duration:11s,5.5s}
+.b5{width:480px;height:480px;background:#E3A0AD;left:-8%;top:60%;--o:.28;animation-duration:14s,7.5s}
+@keyframes drift2{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(40px,-30px,0) scale(1.08)}}
+@keyframes breathe{0%,100%{opacity:calc(var(--o)*.65)}50%{opacity:var(--o)}}
+.glowlayer{position:fixed;inset:0;z-index:0;pointer-events:none}
+.gl-a,.gl-b{position:absolute;inset:0}
+.gl-a{background:radial-gradient(circle at 70% 25%,rgba(255,225,232,.55),transparent 45%),radial-gradient(circle at 20% 85%,rgba(255,235,240,.4),transparent 45%);animation:breathe2 7s ease-in-out infinite}
+.gl-b{background:radial-gradient(circle at 50% 55%,rgba(240,120,145,.5),transparent 62%);opacity:0}
+@keyframes breathe2{0%,100%{opacity:.7}50%{opacity:1}}
+#skb,#skf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
+#skb{z-index:1}#skf{z-index:3}
+.grain{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* glass depth */
+.glass{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.14));box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.5)}
+.glass.stat{background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,180,195,.3))}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);transform:translateX(-130%);animation:sweep 9s ease-in-out infinite}
+@keyframes sweep{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.ctrl{position:relative;z-index:1}
+/* reveals with blur */
+.rv{filter:blur(6px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease),background .4s,box-shadow .4s,border-color .4s;transition-delay:var(--d,0s)}
+.rv.in{filter:none}
+.glass.rv.in:hover,.ivory.rv.in:hover{transition-delay:0s}
+/* tilt cards (hero cards only) */
+.glass[data-tilt],.glass[data-tilt].rv.in,.glass[data-tilt]:hover,.glass[data-tilt].rv.in:hover{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:opacity .8s var(--ease),filter .8s var(--ease),background .4s,box-shadow .4s}
+/* buttons */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease);pointer-events:none}
+.btn:hover::after{transform:translateX(120%)}
+.btn.pop{animation:pop .3s var(--ease)}
+@keyframes pop{0%{transform:scale(.96)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+/* hero composition + telemetry */
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:-40px -10%;z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/80px 80px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 70%)}
+.hero .title{grid-row:1}
+.mega{font-size:clamp(68px,12vw,164px)!important;line-height:.88}
+.heroCard{grid-column:8/13;grid-row:1;margin-top:170px;margin-left:-20px;padding:24px;z-index:3;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ivory)}
+#wave2{width:100%;height:110px;display:block}
+.mini2{display:flex;gap:32px}.mini2 b{display:block;font-weight:300;font-size:30px;letter-spacing:-.04em}
+.tele{position:absolute;z-index:3;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--ivory);opacity:.85;pointer-events:none;animation:drift 8s ease-in-out infinite;line-height:1.5}
+.tele b{display:block;font-weight:500;font-size:12px}
+@keyframes drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(3px,-5px,0)}}
+/* live instrument */
+.live{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.live i{width:8px;height:8px;border-radius:50%;background:rgba(255,249,244,.5);transition:background .4s}
+.live.on i{background:#FF7D93;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.25);opacity:1}}
+.gwrap{position:relative;width:150px;height:150px;margin:6px 0 4px}
+.gauge{width:150px;height:150px;transform:rotate(-90deg);overflow:visible}
+.gt{fill:none;stroke:rgba(255,249,244,.45);stroke-width:2}
+.gp{fill:none;stroke:#FFF9F4;stroke-width:4.5;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(255,150,175,.8))}
+#gdot{fill:#FFF1EE;transform-origin:70px 70px;filter:drop-shadow(0 0 6px rgba(255,150,175,.9))}
+.gnum{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;font-weight:300;letter-spacing:-.05em;color:var(--ivory)}
+#wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:90px;opacity:.5;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+#ch{border-radius:16px;margin-top:10px}
+/* editorial history stats */
+.sum .ivory{background:none;box-shadow:none;padding:0;border-radius:0}
+.sum .ivory:hover{transform:none}
+.sum .ivory .big{font-size:clamp(72px,10vw,128px);color:var(--ivory);font-weight:300}
+.sum .ivory .lab{color:rgba(255,249,244,.8)}
+.glass table td{font-size:14px;padding:14px 6px}
+/* how-it-works narrative */
+.story{position:relative;margin-top:40px}
+.story::before{content:"";position:absolute;left:clamp(40px,7vw,100px);top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(255,249,244,.5),transparent)}
+.step{display:grid;grid-template-columns:clamp(110px,16vw,230px) 1fr;gap:28px;align-items:end;padding:34px 0;max-width:820px;color:var(--ivory)}
+.step:nth-child(even){margin-left:10%}
+.step .num{font-size:clamp(90px,15vw,210px);font-weight:300;letter-spacing:-.07em;line-height:.8;text-shadow:0 10px 40px rgba(111,54,67,.15)}
+.step h3{font-size:32px;font-weight:300;letter-spacing:-.03em;text-transform:uppercase;margin:4px 0 8px}
+.step p{margin:0;max-width:440px;font-size:14px}
+/* dark privacy */
+.dark .lab{color:#bdb3b6}.dark h3{color:#FFF9F4}.dark p{color:#d8cfd2;margin:0;font-size:14px}
+@media(max-width:860px){.heroCard{grid-column:1/-1;grid-row:auto;margin:0}.tele{display:none}.mega{font-size:clamp(56px,17vw,96px)!important}.step:nth-child(even){margin-left:0}.step{grid-template-columns:90px 1fr}#wave{height:70px}}
+@media(prefers-reduced-motion:reduce){.rv{filter:none}.glass::before{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="#home"><i></i>DrowsyNet</a><ul>
+<li><a data-v="home" href="#home">Home</a></li><li><a data-v="monitor" href="#monitor">Live monitor</a></li><li><a data-v="history" href="#history">History</a></li><li><a data-v="about" href="#about">How it works</a></li></ul></nav>
+<div class="view" data-view="home">
+<section class="hero"><div class="title">
+ <div class="lab" style="color:var(--ivory);opacity:.8">Applied AI · Automotive research prototype</div>
+ <h1 class="mega" style="margin-top:14px">Stay awake,<br><em>softly</em> watched.</h1>
+ <p>A browser-side face tracker and a time-series model read the signs of fatigue, eyes, yawns and head posture, and turn them into a calm, live drowsiness signal.</p>
+ <div class="row-actions"><a class="btn" href="#monitor">Start monitoring</a><a class="btn ghost" href="#about">How it works</a></div>
+</div>
+<div class="glass heroCard rv" data-tilt><div class="live on"><i></i><span class="lab">Live preview</span></div><canvas id="wave2" height="220"></canvas><div class="mini2"><div><div class="lab">Sampling</div><b>10 Hz</b></div><div><div class="lab">Window</div><b>60 s</b></div></div></div>
+<span class="tele" data-px="16" style="left:52%;top:3%"><b>468 points</b>Face landmarks</span><span class="tele" data-px="-12" style="left:38%;top:80%"><b>GRU / LSTM</b>Model</span><span class="tele" data-px="10" style="right:1%;top:76%"><b>Local only</b>Video</span></section>
+<section class="sec"><div class="cols">
+ <div class="glass card c1 rv"><div class="lab">01 · Live</div><h3>Live monitor</h3><p>Your webcam, eye landmarks, a drowsiness score, PERCLOS and a 30 second forecast, updated every second.</p><div class="row-actions"><a class="btn ghost" href="#monitor">Open monitor</a></div></div>
+ <div class="dark c2 rv" style="--d:.1s"><div class="lab" style="color:#bdb3b6">02 · Records</div><h3 style="margin-top:6px">History</h3><p style="font-size:14px;color:#d8cfd2;margin:0 0 18px">Every session, kept in this browser and the project database.</p><a href="#history" style="color:#FFF9F4;font-size:13px">Discover →</a></div>
+ <div class="glass card c3 rv" style="--d:.2s"><div class="lab">03 · Research</div><h3>How it works</h3><p>The architecture, the evaluation plan and the limits, written plainly.</p><div class="row-actions"><a class="btn ghost" href="#about">Read more</a></div></div>
+</div></section>
+<section class="sec"><div class="ivory rv" style="max-width:520px;margin-left:auto"><div class="lab">Signal window</div><div class="big" style="margin-top:14px">60 s<br><span>10 Hz</span></div><p class="lab" style="margin-top:16px">Landmarks at ten frames a second, summarised every second, judged over one minute.</p></div></section>
+</div>
+<div class="view" data-view="monitor" hidden>
+<section class="hero">
+ <div class="title"><div class="lab" style="color:var(--ivory);opacity:.8">Live session</div><h1 style="margin-top:14px;font-size:clamp(44px,6vw,76px)">Live <em>monitor</em></h1></div>
+ <div class="glass monitor rv" data-tilt><canvas id="wave" height="180"></canvas>
+  <div class="cam"><video id="vid" playsinline muted></video><canvas id="ov"></canvas>
+   <div class="ph" id="ph"><div><div class="lab">Camera is off</div><p style="margin:8px 0 0">Give consent on the right, then start.</p></div></div></div>
+  <div class="ctrl">
+   <div><div class="lab">Session</div><h3>Controls</h3></div>
+   <div class="field"><div class="lab">Eye closure threshold (EAR)</div><input id="thr" type="number" step="0.01" min="0.1" max="0.4" value="0.20"></div>
+   <div class="consent"><label><input type="checkbox" id="ok"><span>I allow camera access. Video stays in this browser and is never stored. A summary of each session (scores and durations, no images) is saved to the project database and can be seen by the project admin. This is a research prototype, not a safety system.</span></label></div>
+   <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="go">Start</button><button class="btn ghost" id="stop" disabled>Stop &amp; save</button><button class="btn ghost" id="cal" disabled>Calibrate 30 s</button></div>
+  </div>
+ </div>
+ <div class="glass stat rv" style="--d:.1s"><div class="live" id="live"><i></i><span class="lab" id="livelab">Standby</span></div><div class="gwrap"><svg class="gauge" viewBox="0 0 140 140"><circle class="gt" cx="70" cy="70" r="58"/><circle class="gp" id="gp" cx="70" cy="70" r="58" pathLength="100" stroke-dasharray="0 100"/><circle id="gdot" cx="128" cy="70" r="4.5"/></svg><div class="gnum" id="gnum">–</div></div><div class="lab">Driver state</div><div id="state">Idle</div>
+  <div class="mini"><div><div class="lab">Score</div><b id="score">—</b></div><div><div class="lab">PERCLOS</div><b id="perc">—</b></div><div><div class="lab">EAR</div><b id="ear">—</b></div><div><div class="lab">Forecast 30 s</div><b id="fc">—</b></div></div>
+  <div id="status">Waiting to start.</div></div>
+ <div class="glass charts rv" style="--d:.2s"><div style="display:flex;justify-content:space-between"><span class="lab">EAR · last 60 s</span><span class="lab">PERCLOS · last 60 s</span></div><canvas id="ch"></canvas></div>
+<span class="tele" data-px="14" style="left:62%;top:4%"><b>10 Hz</b>Sampling</span><span class="tele" data-px="-10" style="left:3%;top:92%"><b>60 sec</b>Window</span></section>
+</div>
+<div class="view" data-view="history" hidden>
+<section class="sec" style="padding-top:20px">
+ <div class="lab" style="color:var(--ivory)">Previous records</div><h2 style="color:var(--ivory)">Your sessions.</h2>
+ <p class="hint">This list lives in this browser. A summary of each session is also saved to the project database for the admin.</p>
+ <div class="sum">
+  <div class="ivory rv"><div class="lab">Sessions</div><div class="big" id="n" style="margin-top:12px">0</div></div>
+  <div class="ivory rv" style="--d:.1s"><div class="lab">Average drowsy time</div><div class="big" id="avg" style="margin-top:12px">—</div></div>
+  <div class="ivory rv" style="--d:.2s"><div class="lab">Longest session</div><div class="big" id="long" style="margin-top:12px">—</div></div>
+ </div>
+ <div class="glass tbl rv"><table><thead><tr><th>Date</th><th>Length</th><th>Avg score</th><th>Peak</th><th>Drowsy time</th><th>PERCLOS</th><th>Yawns</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="empty" id="empty" hidden>No sessions yet. Run the <a href="#monitor" style="color:inherit">live monitor</a> and press Stop &amp; save.</div></div>
+ <div class="glass tbl rv" style="margin-top:24px;max-width:760px;margin-left:8%"><div class="lab">Average score per session, oldest to newest</div><canvas id="tr" style="width:100%;height:100px;display:block"></canvas>
+  <div class="row-actions"><button class="btn" id="csv">Export CSV</button><button class="btn ghost" id="clear">Clear history</button></div></div>
+</section>
+</div>
+<div class="view" data-view="about" hidden>
+<section class="sec" style="padding-top:20px"><div class="lab" style="color:var(--ivory)">Architecture</div><h2 style="color:var(--ivory)">How it works.</h2>
+ <div class="story">
+  <div class="step rv"><div class="num">01</div><div><div class="lab" style="color:rgba(255,249,244,.8)">Browser</div><h3>See</h3><p>MediaPipe finds 468 facial landmarks in your browser and measures eye openness, mouth opening and head pitch about ten times a second. Video never leaves the page.</p></div></div>
+  <div class="step rv"><div class="num">02</div><div><div class="lab" style="color:rgba(255,249,244,.8)">Signals</div><h3>Understand</h3><p>Those measurements become a one-minute rhythm: how long the eyes stay closed, how often you blink, how often you yawn.</p></div></div>
+  <div class="step rv"><div class="num">03</div><div><div class="lab" style="color:rgba(255,249,244,.8)">Model</div><h3>Predict</h3><p>A GRU scores the last 60 seconds, a forecaster looks 30 seconds ahead, and an LSTM autoencoder flags patterns unusual for you.</p></div></div>
+  <div class="step rv"><div class="num">04</div><div><div class="lab" style="color:rgba(255,249,244,.8)">Interface</div><h3>Respond</h3><p>A steadied state, a live gauge and a calm shift in the room around you. No alarms, no flicker.</p></div></div>
+ </div></section>
+<section class="sec"><div class="lab" style="color:var(--ivory)">Evaluation</div><h2 style="color:var(--ivory)">Results, honestly.</h2>
+ <div class="cols"><div class="ivory res rv"><div class="lab">Ablation · held-out subjects</div>
+  <table><tr><th>Model</th><th>Recall (drowsy)</th><th>Macro F1</th><th>ROC-AUC</th></tr>
+  <tr><td>Static cues · logistic regression</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Static cues · gradient boosting</td><td>—</td><td>—</td><td>—</td></tr>
+  <tr><td>Temporal · GRU</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Fused · GRU + static cues</td><td>—</td><td>—</td><td>—</td></tr></table>
+  <p class="lab" style="margin-top:14px">Fill from notebook 02 after you run it. Publish only numbers you measured.</p></div>
+ <div class="ivory res2 rv" style="--d:.1s"><div class="lab">Forecast · eye closure 30 s ahead</div><div class="big" style="margin-top:14px">RMSE<br><span>—</span></div><p class="lab" style="margin-top:16px">Naive · ARIMA · Prophet · LSTM · GRU</p></div></div></section>
+<section class="sec"><div class="dark rv wide" style="margin-left:8%;padding:44px;border-radius:28px"><div class="lab">Privacy and limits</div><h3>No video is ever stored.</h3>
+ <p>Video never leaves your browser. The server receives four numbers per second and keeps them in memory only for the live session. When you press Stop, a summary of the session (length, scores, PERCLOS, yawns) is saved to the project database with a random device ID, and the admin can view it. No name, email or images are stored. Accuracy drops with glasses, low light or a turned head. The model is trained on webcam-style recordings, not real vehicles, and it is not safety-certified.</p></div></section>
+</div>
+<div class="view" data-view="admin" hidden>
+<section class="sec" style="padding-top:20px"><div class="lab" style="color:var(--ivory)">Restricted</div><h2 style="color:var(--ivory)">Admin.</h2>
+ <p class="hint">Every saved session from every device. Needs the admin token set on the server. Summaries only, no video.</p>
+ <div class="glass tbl rv" style="max-width:520px"><div class="field"><div class="lab">Admin token</div><input id="tok" type="password" autocomplete="off"></div>
+  <div class="row-actions"><button class="btn" id="aload">Load sessions</button><button class="btn ghost" id="alock">Lock</button></div><div class="hint" id="amsg" style="margin-top:12px"></div></div>
+ <div id="apanel" hidden>
+  <div class="sum"><div class="ivory"><div class="lab">Sessions</div><div class="big" id="an" style="margin-top:12px">0</div></div><div class="ivory"><div class="lab">Devices</div><div class="big" id="ad" style="margin-top:12px">0</div></div><div class="ivory"><div class="lab">Average drowsy time</div><div class="big" id="aavg" style="margin-top:12px">—</div></div></div>
+  <div class="glass tbl"><table><thead><tr><th>Device</th><th>Date</th><th>Length</th><th>Avg score</th><th>Peak</th><th>Drowsy time</th><th>PERCLOS</th><th>Yawns</th><th>Source</th><th></th></tr></thead><tbody id="arows"></tbody></table>
+  <div class="row-actions"><button class="btn" id="aexp">Export CSV</button><button class="btn ghost" id="adel">Delete all</button></div></div>
+ </div></section>
+</div>
+</div>
+<footer>DrowsyNet · a research prototype, not a safety system<br>Designed and built by <strong>Vatsala Rai</strong> · <a href="https://github.com/VatsalaRai" style="color:inherit">GitHub</a> · <a href="#admin" style="color:inherit">Admin</a></footer>
+<script type="module">
+/* ===================== CONFIG: edit after deploying the backend ===================== */
+const BACKEND_WS = ""; // e.g. "wss://YOUR-USER-drowsynet.hf.space/ws". Empty = local-only demo mode.
+const STORE_KEY = "drowsynet.sessions.v1";
+const API = BACKEND_WS.replace(/^ws/, "http").replace(/\/ws$/, "");
+/* ==================================================================================== */
+const $ = id => document.getElementById(id);
+const fl = (w, css) => `<svg class="fl" style="width:${w}px;height:${w}px;${css}"><use href="#sak"/></svg>`;
+document.body.insertAdjacentHTML("afterbegin", '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pg" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#F3B7C3"/><stop offset=".45" stop-color="#FBE3E8"/><stop offset="1" stop-color="#FFF9F4"/></radialGradient><symbol id="sak" viewBox="-60 -60 120 120"><g fill="url(#pg)" stroke="rgba(214,120,140,.35)" stroke-width=".6"><path id="pt" d="M0 0C-20-12-26-40-9-50L0-44L9-50C26-40 20-12 0 0Z"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/></g><g stroke="#E58AA0" stroke-width=".8" fill="#E8BE46"><path d="M0 0L-10-16M0 0L4-18M0 0L14-12M0 0L12 6M0 0L-6 14M0 0L-15 4" fill="none"/><circle cx="-10" cy="-16" r="2"/><circle cx="4" cy="-18" r="2"/><circle cx="14" cy="-12" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="-6" cy="14" r="2"/><circle cx="-15" cy="4" r="2"/></g></symbol></defs></svg><div class="glowlayer"><div class="gl-a"></div><div class="gl-b" id="glb"></div></div><div class="atmos" data-px="10" data-sy="-0.08"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div><canvas id="skb"></canvas><canvas id="skf"></canvas><div class="grain"></div>');
+
+/* ---------- router ---------- */
+const VIEWS = ["home","monitor","history","about","admin"]; let cur = "";
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold:.12}) : null;
+document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+function route() {
+  const v = (location.hash || "#home").slice(1), name = VIEWS.includes(v) ? v : "home";
+  if (cur === "monitor" && name !== "monitor" && window.DN) window.DN.stop();
+  document.querySelectorAll(".view").forEach(s => s.hidden = s.dataset.view !== name);
+  document.querySelectorAll("nav a[data-v]").forEach(a => a.classList.toggle("on", a.dataset.v === name));
+  cur = name; scrollTo(0, 0);
+  document.querySelectorAll(`.view[data-view="${name}"] .rv`).forEach(el => { if (!io) return; el.classList.remove("in"); io.unobserve(el); io.observe(el); });
+  if (name === "history") renderHistory();
+}
+addEventListener("hashchange", route);
+
+/* ---------- local history + server save ---------- */
+const pct = v => Math.round((+v || 0)*100) + "%";
+const dur = s => Math.floor(s/60) + ":" + String(Math.round(s%60)).padStart(2,"0");
+function clientId() {
+  try { let c = localStorage.getItem("drowsynet.client"); if (!c) { c = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12)); localStorage.setItem("drowsynet.client", c); } return c; }
+  catch { return "anon-" + Math.random().toString(36).slice(2, 12); }
+}
+function saveSession(rec) {
+  try { const a = JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); a.unshift(rec); localStorage.setItem(STORE_KEY, JSON.stringify(a.slice(0, 50))); } catch {}
+  $("status").textContent = "Session saved to History.";
+  if (API) fetch(API + "/sessions", {method:"POST", headers:{"Content-Type":"application/json"}, keepalive:true,
+    body: JSON.stringify({client_id:clientId(), start:rec.start, secs:rec.secs, avgScore:rec.avgScore, maxScore:rec.maxScore, drowsyPct:rec.drowsyPct, avgPerclos:rec.avgPerclos, yawns:rec.yawns, mode:rec.mode, series:rec.series.slice(0, 400)})})
+    .then(r => { if ($("status") && r.ok) $("status").textContent = "Session saved to History and the project database."; }).catch(() => {});
+}
+function cell(tr, v) { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); return td; }
+function renderHistory() {
+  let a = []; try { a = JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); } catch {}
+  a = a.filter(r => r && Number.isFinite(+r.start));
+  $("n").textContent = String(a.length).padStart(2, "0"); $("avg").textContent = a.length ? pct(a.reduce((x, r) => x + (+r.drowsyPct || 0), 0) / a.length) : "—";
+  $("long").textContent = a.length ? dur(Math.max(...a.map(r => +r.secs || 0))) : "—";
+  const tb = $("rows"); tb.textContent = ""; $("empty").hidden = a.length > 0;
+  a.forEach(r => { const tr = document.createElement("tr");
+    [new Date(+r.start).toLocaleString(), dur(+r.secs || 0), pct(r.avgScore), pct(r.maxScore), pct(r.drowsyPct), pct(r.avgPerclos), String(+r.yawns || 0), r.mode === "server" ? "Model server" : "Local"].forEach(v => cell(tr, v)); tb.appendChild(tr); });
+  const cv = $("tr"), w = cv.width = cv.clientWidth*2, h = cv.height = 200, c = cv.getContext("2d"); c.clearRect(0, 0, w, h);
+  const pts = a.slice().reverse().map(r => +r.avgScore || 0);
+  if (pts.length > 1) { const X = i => 10 + i/(pts.length-1)*(w-20), Y = v => h-10 - Math.min(v,1)*(h-20);
+    c.strokeStyle = "rgba(255,249,244,.95)"; c.lineWidth = 3; c.beginPath(); pts.forEach((v,i) => i ? c.lineTo(X(i),Y(v)) : c.moveTo(X(i),Y(v))); c.stroke();
+    pts.forEach((v,i) => { c.fillStyle = "#E15B70"; c.beginPath(); c.arc(X(i),Y(v),5,0,7); c.fill(); });
+  } else { c.fillStyle = "rgba(255,249,244,.8)"; c.font = "24px Manrope, sans-serif"; c.fillText("The trend appears after two sessions.", 10, 100); }
+}
+$("csv").onclick = () => { let a = []; try { a = JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); } catch {}
+  const csv = ["start,seconds,avg_score,max_score,drowsy_share,avg_perclos,yawns,mode", ...a.map(r => [new Date(+r.start).toISOString(), +r.secs||0, +r.avgScore||0, +r.maxScore||0, +r.drowsyPct||0, +r.avgPerclos||0, +r.yawns||0, r.mode === "server" ? "server" : "local"].join(","))].join("\n");
+  download(new Blob([csv], {type:"text/csv"}), "drowsynet_my_sessions.csv"); };
+$("clear").onclick = () => { if (confirm("Delete the sessions saved in this browser? (Copies already in the project database are not affected.)")) { try { localStorage.removeItem(STORE_KEY); } catch {} renderHistory(); } };
+function download(blob, name) { const l = document.createElement("a"); l.href = URL.createObjectURL(blob); l.download = name; l.click(); }
+
+/* ---------- admin ---------- */
+const adm = { t: "" };
+const amsg = t => $("amsg").textContent = t;
+async function aFetch(path, opt = {}) { return fetch(API + path, {...opt, headers:{...(opt.headers||{}), Authorization:"Bearer " + adm.t}}); }
+async function adminLoad() {
+  if (!API) return amsg("The backend address is not set in this site yet.");
+  const t = $("tok").value.trim() || adm.t; if (!t) return amsg("Enter the admin token.");
+  adm.t = t; amsg("Loading… (the server may take a minute to wake up)");
+  try {
+    const r = await aFetch("/admin/sessions?limit=2000");
+    if (r.status === 401) { adm.t = ""; return amsg("Wrong token."); }
+    if (r.status === 429) return amsg("Too many attempts. Try again in 15 minutes.");
+    if (r.status === 503) return amsg("Admin access is not configured on the server.");
+    if (!r.ok) return amsg("Server error " + r.status);
+    const rows = (await r.json()).sessions || []; $("tok").value = ""; amsg("Loaded " + rows.length + " sessions."); $("apanel").hidden = false;
+    $("an").textContent = rows.length; $("ad").textContent = new Set(rows.map(x => x.client_id)).size;
+    $("aavg").textContent = rows.length ? pct(rows.reduce((s, x) => s + (+x.drowsy_pct || 0), 0) / rows.length) : "—";
+    const tb = $("arows"); tb.textContent = "";
+    rows.forEach(x => { const tr = document.createElement("tr");
+      [String(x.client_id).slice(0, 8), new Date(+x.started_ms).toLocaleString(), dur(+x.secs || 0), pct(x.avg_score), pct(x.max_score), pct(x.drowsy_pct), pct(x.avg_perclos), String(+x.yawns || 0), x.mode === "server" ? "Model server" : "Local"].forEach(v => cell(tr, v));
+      const b = document.createElement("button"); b.className = "btn ghost"; b.style.cssText = "height:30px;padding:0 14px;font-size:11px"; b.textContent = "Delete";
+      b.onclick = async () => { if (confirm("Delete this session?")) { await aFetch("/admin/sessions/" + encodeURIComponent(x.id), {method:"DELETE"}); adminLoad(); } };
+      cell(tr, "").appendChild(b); tb.appendChild(tr); });
+  } catch { amsg("Could not reach the server."); }
+}
+$("aload").onclick = adminLoad;
+$("alock").onclick = () => { adm.t = ""; $("tok").value = ""; $("apanel").hidden = true; $("arows").textContent = ""; amsg("Locked."); };
+$("aexp").onclick = async () => { const r = await aFetch("/admin/export.csv"); if (r.ok) download(await r.blob(), "drowsynet_all_sessions.csv"); else amsg("Export failed (" + r.status + ")."); };
+$("adel").onclick = async () => { if (confirm("Delete ALL sessions in the database? This cannot be undone.")) { await aFetch("/admin/sessions", {method:"DELETE"}); adminLoad(); } };
+
+/* ---------- live monitor ---------- */
+
+const S = {buf:[], lm:null, ws:null, serverSeen:false, running:false, calib:null, last:0, lastSend:0, yawns:0, yawing:false, sess:null, stream:null};
+const R = [33,160,158,133,153,144], L = [362,385,387,263,373,380];
+const d = (a,b) => Math.hypot(a.x-b.x, a.y-b.y);
+const eye = (p,i) => (d(p[i[1]],p[i[5]]) + d(p[i[2]],p[i[4]])) / (2*d(p[i[0]],p[i[3]]));
+
+function setState(name, score) {
+  $("state").textContent = name;
+  $("score").textContent = score == null ? "—" : Math.round(score*100) + "%";
+  const s = S.sess;
+  if (s && score != null) {
+    s.n++; s.sum += score; s.max = Math.max(s.max, score); if (name !== "Alert") s.dr++;
+    const now = Date.now(); if (now - s.lastPt > 5000) { s.lastPt = now; s.series.push(+score.toFixed(3)); }
+  }
+}
+function localState(perc, mar) {
+  if (mar > .6) { if (!S.yawing) { S.yawns++; S.yawing = true; } } else S.yawing = false;
+  const score = Math.min(1, perc*2 + Math.min(S.yawns,5)*.04);
+  return [score > .6 ? "Very drowsy" : score > .3 ? "Drowsy" : "Alert", score];
+}
+
+async function init() {
+  if (!navigator.mediaDevices) throw new Error("Camera needs HTTPS");
+  $("status").textContent = "Loading face model…";
+  const { FaceLandmarker, FilesetResolver } = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm");
+  const fs = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+  S.lm = await FaceLandmarker.createFromOptions(fs, {baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"}, runningMode:"VIDEO", numFaces:1});
+  S.stream = await navigator.mediaDevices.getUserMedia({video:{width:640, height:480, facingMode:"user"}});
+  const v = $("vid"); v.srcObject = S.stream; await v.play();
+  S.buf = []; S.yawns = 0; S.serverSeen = false;
+  S.sess = {start:Date.now(), n:0, sum:0, max:0, dr:0, ps:0, pn:0, series:[], lastPt:0};
+  $("ph").style.display = "none"; $("go").disabled = true; $("stop").disabled = false; $("cal").disabled = false;
+  S.running = true; connect(); requestAnimationFrame(loop);
+}
+
+function connect() {
+  S.ws = null;
+  if (!BACKEND_WS) { $("status").textContent = "Local demo mode (no backend connected)."; return; }
+  $("status").textContent = "Waking up the server… this can take a minute.";
+  const ws = S.ws = new WebSocket(BACKEND_WS);
+  ws.onopen = () => $("status").textContent = "Connected to model server.";
+  ws.onclose = () => { if (S.running) { S.serverSeen = false; $("status").textContent = "Server unavailable, using local mode."; } };
+  ws.onmessage = e => { try {
+    const m = JSON.parse(e.data); if (m.end) { stop(); return; }
+    if (m.state === "Warming up") { $("status").textContent = "Server is warming up (needs ~20 s of data)."; return; }
+    S.serverSeen = true; setState(m.state, m.score);
+    if (m.forecast_30s != null) $("fc").textContent = Math.round(m.forecast_30s*100) + "%";
+    $("status").textContent = m.anomaly ? "Unusual pattern compared with your baseline." : "Connected to model server.";
+  } catch {} };
+}
+
+function second(t, thr) {
+  const w = S.buf.filter(x => t - x.t < 1000); if (!w.length) return null;
+  const m = k => w.reduce((a,x) => a + x[k], 0) / w.length;
+  return {t, ear:m("ear"), mar:Math.max(...w.map(x => x.mar)), pitch:m("pitch"), closed:w.filter(x => x.ear < thr).length / w.length};
+}
+
+function loop(now) {
+  if (!S.running) return;
+  if (now - S.last >= 100) {
+    S.last = now;
+    const r = S.lm.detectForVideo($("vid"), now);
+    const ov = $("ov"), c = ov.getContext("2d"); ov.width = 640; ov.height = 480; c.clearRect(0,0,640,480);
+    if (r.faceLandmarks.length) {
+      const p = r.faceLandmarks[0];
+      const ear = (eye(p,R) + eye(p,L)) / 2, mar = d(p[13],p[14]) / d(p[78],p[308]);
+      const pitch = (p[1].y - p[10].y) / (p[152].y - p[10].y);
+      const t = Date.now(); S.buf.push({t, ear, mar, pitch}); S.buf = S.buf.filter(x => t - x.t < 60000);
+      if (S.calib) { S.calib.push(ear); if (t - S.calib.t0 > 30000) { const a = S.calib.sort((x,y) => x-y); $("thr").value = (a[a.length>>1]*.75).toFixed(2); S.calib = null; $("status").textContent = "Baseline saved."; } }
+      const thr = +$("thr").value || .2;
+      const perc = S.buf.filter(x => x.ear < thr).length / S.buf.length;
+      if (S.sess) { S.sess.ps += perc; S.sess.pn++; }
+      [...R, ...L].forEach(i => { c.fillStyle = "rgba(247,165,180,.95)"; c.beginPath(); c.arc(p[i].x*640, p[i].y*480, 2.5, 0, 7); c.fill(); });
+      $("ear").textContent = ear.toFixed(2); $("perc").textContent = Math.round(perc*100) + "%";
+      const live = S.ws && S.ws.readyState === 1 && S.serverSeen;
+      if (!live) { const [name, score] = localState(perc, mar); setState(name, score); if (!S.serverSeen) $("fc").textContent = "—"; }
+      if (S.ws && S.ws.readyState === 1 && t - S.lastSend >= 1000) { const s = second(t, thr); if (s) { S.lastSend = t; S.ws.send(JSON.stringify(s)); } }
+      draw();
+    } else setState("No face", null);
+  }
+  requestAnimationFrame(loop);
+}
+
+function draw() { /* chart is rendered every frame by the LIVE DATA engine below */ }
+
+function stop() {
+  if (!S.running) return; S.running = false;
+  const mode = S.serverSeen ? "server" : "local", s = S.sess; S.sess = null;
+  S.stream && S.stream.getTracks().forEach(t => t.stop()); S.ws && S.ws.close();
+  if (s && s.n > 20) {
+    const rec = {id:s.start, start:s.start, secs:Math.round((Date.now()-s.start)/1000), avgScore:+(s.sum/s.n).toFixed(3), maxScore:+s.max.toFixed(3),
+      drowsyPct:+(s.dr/s.n).toFixed(3), avgPerclos:+(s.ps/Math.max(1,s.pn)).toFixed(3), yawns:S.yawns, series:s.series, mode};
+    saveSession(rec);
+  }
+  if ($("ph")) { $("ph").style.display = "grid"; $("go").disabled = false; $("stop").disabled = true; $("cal").disabled = true; setState("Idle", null); }
+}
+
+$("go").onclick = async () => {
+  if (!$("ok").checked) { $("status").textContent = "Please tick the consent box first."; return; }
+  if (S.running) return;
+  try { await init(); } catch (e) { $("go").disabled = false; $("status").textContent = "Camera or model could not start: " + (e.name || e.message); }
+};
+$("stop").onclick = stop;
+$("cal").onclick = () => { S.calib = []; S.calib.t0 = Date.now(); $("status").textContent = "Calibrating: stay alert and look at the camera."; };
+addEventListener("pagehide", stop);
+window.DN = { stop };
+
+/* =====================================================================
+   LIVING LAYER: visual engine. Reads app state, never changes app logic.
+   ===================================================================== */
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const COARSE = matchMedia("(pointer: coarse)").matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, rnd = (a, b) => a + Math.random() * (b - a);
+const E = { energy:.55, tEnergy:.55, glow:0, tGlow:0, active:.65, tActive:.65, live:false, mx:0, my:0, tmx:0, tmy:0, sy:0 };
+
+// ---------- AMBIENT BACKGROUND: AI state drives the environment ----------
+const AIS = { "Idle":[.55,0,.65,false], "No face":[.8,.1,1,true], "Alert":[.8,.12,1,true], "Drowsy":[1.05,.5,1,true], "Very drowsy":[1.3,.85,1,true] };
+let gcol = "#FFF1EE";
+function setAI(name) {
+  const a = AIS[name] || AIS.Idle; E.tEnergy = a[0]; E.tGlow = a[1]; E.tActive = a[2]; E.live = a[3];
+  gcol = name === "Very drowsy" ? "#C93A57" : name === "Drowsy" ? "#E15B70" : "#FFF9F4";
+  $("live").classList.toggle("on", E.live); $("livelab").textContent = E.live ? "Live" : "Standby";
+}
+new MutationObserver(() => setAI($("state").textContent.trim())).observe($("state"), {childList:true, characterData:true, subtree:true});
+setAI("Idle");
+
+// ---------- SAKURA ENGINE: canvas petals, 3 depth layers + big blurred flowers ----------
+const skb = $("skb"), skf = $("skf"), cb = skb.getContext("2d"), cf = skf.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+function sizeCanvases() { DPR = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; for (const c of [skb, skf]) { c.width = W*DPR; c.height = H*DPR; } }
+sizeCanvases(); addEventListener("resize", () => { sizeCanvases(); if (RM) sakura(0, 0, 0); });
+function sprite(w, h, blur, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); try { x.filter = blur ? `blur(${blur}px)` : "none"; } catch {} draw(x); return c; }
+const petalPath = new Path2D("M0 0C-20-12-26-40-9-50L0-44L9-50C26-40 20-12 0 0Z");
+function petal(x, cx, cy, sc) {
+  x.save(); x.translate(cx, cy); x.scale(sc, sc);
+  const g = x.createRadialGradient(0, -8, 2, 0, -30, 34); g.addColorStop(0, "#F29BB0"); g.addColorStop(.5, "#FBD3DC"); g.addColorStop(1, "#FFF9F4");
+  x.fillStyle = g; x.fill(petalPath); x.lineWidth = .6; x.strokeStyle = "rgba(214,120,140,.4)"; x.stroke(petalPath); x.restore();
+}
+const PS = [0, 2.5, 7].map(b => sprite(130, 160, b, x => petal(x, 65, 125, 2)));   // sharp (front), soft (mid), blurred (far)
+const FLS = sprite(300, 300, 3, x => {
+  x.translate(150, 150); x.scale(2.4, 2.4);
+  for (let i = 0; i < 5; i++) { x.save(); x.rotate(i*Math.PI*2/5); const g = x.createRadialGradient(0, -8, 2, 0, -30, 34); g.addColorStop(0, "#F29BB0"); g.addColorStop(.5, "#FBD3DC"); g.addColorStop(1, "#FFF9F4"); x.fillStyle = g; x.fill(petalPath); x.restore(); }
+  x.strokeStyle = "#E58AA0"; x.fillStyle = "#E8BE46"; x.lineWidth = .8;
+  for (let i = 0; i < 6; i++) { const a = i*1.05, px = Math.cos(a)*16, py = Math.sin(a)*16; x.beginPath(); x.moveTo(0, 0); x.lineTo(px, py); x.stroke(); x.beginPath(); x.arc(px, py, 2, 0, 7); x.fill(); }
+});
+const LAYERS = [ {n:.2, k:2, sc:.04, a:[.22,.38], s:[70,120], v:[9,15]}, {n:.5, k:6, sc:.1, a:[.45,.7], s:[26,48], v:[24,40]}, {n:.3, k:12, sc:.2, a:[.7,.9], s:[13,24], v:[42,70]} ];
+const PT = [];
+function spawn(p, first) {
+  const L = LAYERS[p.l];
+  p.s = rnd(...L.s); p.x = rnd(-50, W + 50); p.y = first ? rnd(-50, H) : -p.s*rnd(1, 3); p.vy = rnd(...L.v);
+  p.drift = rnd(-8, 8); p.sway = rnd(10, 34)*(p.l === 0 ? .5 : 1); p.f = rnd(.2, .6); p.ph = rnd(0, 6.28);
+  p.r = rnd(0, 6.28); p.vr = rnd(-.9, .9)*(p.l ? 1 : .4); p.fp = rnd(0, 6.28); p.fs = rnd(.8, 2); p.ta = rnd(...L.a); p.a = first && RM ? p.ta : 0;
+}
+const NP = COARSE ? 20 : 34;
+LAYERS.forEach((L, l) => { for (let i = 0, n = Math.round(NP*L.n); i < n; i++) { const p = {l, rank:Math.random()}; spawn(p, true); PT.push(p); } });
+const BF = [ {x:.08, y:.2, s:460, a:.3, ph:1}, {x:.92, y:.65, s:400, a:.28, ph:3}, {x:.55, y:.98, s:520, a:.26, ph:5}, {x:.5, y:.1, s:340, a:.2, ph:2} ].map(f => ({...f, r:rnd(0, 6.28)}));
+function sakura(t, dt, dsy) {
+  cb.setTransform(DPR, 0, 0, DPR, 0, 0); cb.clearRect(0, 0, W, H); cf.setTransform(DPR, 0, 0, DPR, 0, 0); cf.clearRect(0, 0, W, H);
+  const wind = Math.sin(t*.13)*9 + Math.sin(t*.31 + 1)*5 + E.mx*8;
+  for (const f of BF) {
+    f.r += dt*.015;
+    cb.save(); cb.globalAlpha = f.a*(.8 + .2*E.energy); cb.translate(f.x*W - E.mx*3 + Math.sin(t*.07 + f.ph)*14, f.y*H + Math.cos(t*.06 + f.ph)*10 - E.sy*.04); cb.rotate(f.r);
+    cb.drawImage(FLS, -f.s/2, -f.s/2, f.s, f.s); cb.restore();
+  }
+  for (const p of PT) {
+    const L = LAYERS[p.l], want = p.rank < E.active ? p.ta : 0;
+    p.a = lerp(p.a, want, Math.min(1, dt*1.2));
+    if (p.a < .01 && want === 0) continue;
+    const sp = E.energy;
+    p.ph += dt*p.f; p.x += (p.drift + Math.sin(p.ph)*p.sway + wind*(p.l ? 1 : .5))*dt*sp; p.y += p.vy*dt*sp - dsy*L.sc; p.r += p.vr*dt*sp; p.fp += p.fs*dt;
+    if (p.y > H + p.s || p.y < -H*.5 || p.x < -140 || p.x > W + 140) { spawn(p, false); continue; }
+    const c = p.l === 2 ? cf : cb;
+    c.save(); c.globalAlpha = p.a; c.translate(p.x + E.mx*L.k, p.y + E.my*L.k*.5); c.rotate(p.r); c.scale(.35 + .65*Math.abs(Math.cos(p.fp)), 1);
+    c.drawImage(PS[p.l === 0 ? 2 : p.l === 1 ? 1 : 0], -p.s*.4, -p.s*.5, p.s*.8, p.s); c.restore();
+  }
+}
+if (RM) { PT.forEach(p => p.a = p.ta); sakura(0, 0, 0); }
+
+// ---------- PARALLAX SYSTEM: mouse + scroll ----------
+if (!COARSE) addEventListener("pointermove", e => { E.tmx = (e.clientX/innerWidth - .5)*2; E.tmy = (e.clientY/innerHeight - .5)*2; });
+const PX = [...document.querySelectorAll("[data-px]")];
+function parallax() { for (const el of PX) { const k = +el.dataset.px, sc = +(el.dataset.sy || 0); el.style.translate = `${(E.mx*k).toFixed(1)}px ${(E.my*k + E.sy*sc).toFixed(1)}px`; } }
+
+// ---------- CARD INTERACTION: subtle tilt on hero cards, tactile buttons ----------
+const TL = [...document.querySelectorAll("[data-tilt]")].map(el => {
+  const o = {el, rx:0, ry:0, ty:0, trx:0, tryy:0, tty:0, w:""};
+  el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); o.tryy = ((e.clientX - r.left)/r.width - .5)*6; o.trx = -((e.clientY - r.top)/r.height - .5)*6; o.tty = -4; });
+  el.addEventListener("pointerleave", () => { o.trx = o.tryy = o.tty = 0; });
+  return o;
+});
+function tilt() {
+  for (const o of TL) {
+    o.rx = lerp(o.rx, o.trx, .1); o.ry = lerp(o.ry, o.tryy, .1); o.ty = lerp(o.ty, o.tty, .1);
+    const w = o.rx.toFixed(2) + o.ry.toFixed(2) + o.ty.toFixed(1); if (w === o.w) continue; o.w = w;
+    o.el.style.setProperty("--rx", o.rx.toFixed(2) + "deg"); o.el.style.setProperty("--ry", o.ry.toFixed(2) + "deg"); o.el.style.setProperty("--ty", o.ty.toFixed(1) + "px");
+  }
+}
+document.addEventListener("pointerup", e => { const b = e.target.closest && e.target.closest(".btn"); if (!b || b.disabled) return; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); setTimeout(() => b.classList.remove("pop"), 320); });
+
+// ---------- PAGE TRANSITIONS: staggered reveals per view ----------
+function stagger() { document.querySelectorAll(".view:not([hidden])").forEach(v => v.querySelectorAll(".rv").forEach((el, i) => el.style.setProperty("--d", Math.min(i*.09, .36) + "s"))); }
+addEventListener("hashchange", stagger); stagger();
+
+// ---------- LIVE DATA ANIMATION: numbers count up/down smoothly ----------
+const TW = new Map(), NUM = /^(-?\d+(?:\.\d+)?)(.*)$/s;
+function watchNum(el) {
+  if (!el) return; el._shown = el.textContent;
+  new MutationObserver(() => {
+    const txt = el.textContent; if (txt === el._shown) return;
+    const m = NUM.exec(txt.trim());
+    if (!m || RM) { el._shown = txt; el._val = m ? parseFloat(m[1]) : null; el._tgt = el._val; TW.delete(el); return; }
+    const to = parseFloat(m[1]);
+    if (el._val == null) { el._val = to; el._tgt = to; el._shown = txt; return; }
+    if (el._tgt === to) { if (TW.has(el)) el.textContent = el._shown; else el._shown = txt; return; }
+    el._tgt = to; el._unit = m[2]; el._dec = (m[1].split(".")[1] || "").length; el._pad = /^0\d/.test(m[1]) && !el._dec ? m[1].length : 0;
+    TW.set(el, {from:el._val, to, t0:performance.now(), dur:450}); el.textContent = el._shown;
+  }).observe(el, {childList:true, characterData:true, subtree:true});
+}
+["score", "perc", "ear", "fc", "n", "avg", "an", "ad", "aavg"].forEach(id => watchNum($(id)));
+function tweens(now) {
+  TW.forEach((o, el) => {
+    const k = clamp((now - o.t0)/o.dur, 0, 1), v = lerp(o.from, o.to, 1 - Math.pow(1 - k, 3)); el._val = v;
+    el._shown = (el._pad ? String(Math.round(v)).padStart(el._pad, "0") : v.toFixed(el._dec)) + el._unit; el.textContent = el._shown;
+    if (k >= 1) TW.delete(el);
+  });
+}
+
+// ---------- TELEMETRY ANIMATION: gauge, waveform, live chart ----------
+const G = {v:0, t:0, shown:-1}, gp = $("gp"), gdot = $("gdot"), gnum = $("gnum");
+new MutationObserver(() => { const m = /(\d+)/.exec($("score").textContent); G.t = m ? clamp(+m[1]/100, 0, 1) : 0; }).observe($("score"), {childList:true, characterData:true, subtree:true});
+function gauge(dt) {
+  G.v = lerp(G.v, G.t, 1 - Math.exp(-dt*6)); const p = G.v*100;
+  gp.setAttribute("stroke-dasharray", p.toFixed(2) + " 100"); gdot.style.transform = `rotate(${(G.v*360).toFixed(1)}deg)`; gp.style.stroke = gcol; gdot.style.fill = gcol;
+  const n = Math.round(p); if (n !== G.shown) { G.shown = n; gnum.textContent = E.live || n ? n : "–"; }
+}
+function waveY(u, t, amp, h) { return h/2 + (Math.sin(u*9 + t*1.3)*.5 + Math.sin(u*23 - t*2.1)*.28 + Math.sin(u*4 + t*.6)*.4)*amp*Math.pow(Math.sin(Math.PI*u), 1.2)*h*.35; }
+function wave(cv, t, amp) {
+  const cw = cv.clientWidth*2; if (!cw) return; if (cv.width !== cw) cv.width = cw;
+  const c = cv.getContext("2d"), w = cv.width, h = cv.height; c.clearRect(0, 0, w, h);
+  const g = c.createLinearGradient(0, 0, w, 0); g.addColorStop(0, "rgba(255,249,244,0)"); g.addColorStop(.25, "rgba(255,249,244,.8)"); g.addColorStop(.85, "rgba(255,230,236,.95)"); g.addColorStop(1, "rgba(255,249,244,0)");
+  c.strokeStyle = g; c.lineWidth = 2.5; c.shadowColor = "rgba(255,170,190,.7)"; c.shadowBlur = 8; c.beginPath();
+  for (let x = 0; x <= w; x += 6) { const y = waveY(x/w, t, amp, h); x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
+  const ex = w*.85, ey = waveY(.85, t, amp, h); c.fillStyle = "#FFF9F4"; c.beginPath(); c.arc(ex, ey, 5 + Math.sin(t*3)*1.2, 0, 7); c.fill();
+}
+function chart(now) {
+  const cv = $("ch"), cw = cv.clientWidth*2; if (!cw) return; if (cv.width !== cw) cv.width = cw; if (cv.height !== 220) cv.height = 220;
+  const w = cw, h = 220, c = cv.getContext("2d"), t = Date.now(), t0 = t - 60000, b = S.buf;
+  c.clearRect(0, 0, w, h); c.fillStyle = "rgba(33,31,32,.30)"; c.fillRect(0, 0, w, h);
+  c.strokeStyle = "rgba(255,249,244,.08)"; c.lineWidth = 1;
+  for (let i = 1; i < 4; i++) { c.beginPath(); c.moveTo(0, h*i/4); c.lineTo(w, h*i/4); c.stroke(); }
+  for (let k = Math.ceil(t0/10000); ; k++) { const x = (k*10000 - t0)/60000*w; if (x > w) break; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+  c.save(); c.setLineDash([4, 6]); c.strokeStyle = "rgba(255,249,244,.45)"; c.beginPath(); c.moveTo(w - 2, 0); c.lineTo(w - 2, h); c.stroke(); c.restore();
+  c.fillStyle = "rgba(255,249,244,.7)"; c.font = "500 16px Manrope, sans-serif"; c.textAlign = "right"; c.fillText("NOW", w - 8, 20); c.textAlign = "left";
+  if (b.length < 2) { c.fillText("Waiting for data…", 14, h/2); return; }
+  const thr = +$("thr").value || .2, X = x => (x.t - t0)/60000*w;
+  const fade = col => { const g = c.createLinearGradient(0, 0, w, 0); g.addColorStop(0, col.replace("A", ".05")); g.addColorStop(.7, col.replace("A", ".7")); g.addColorStop(1, col.replace("A", "1")); return g; };
+  const trace = (f, max, col, fill) => {
+    c.beginPath(); b.forEach((x, i) => { const px = X(x), py = h - 8 - Math.min(f(i, x), max)/max*(h - 16); i ? c.lineTo(px, py) : c.moveTo(px, py); });
+    if (fill) { c.save(); c.lineTo(X(b[b.length - 1]), h); c.lineTo(X(b[0]), h); c.closePath(); const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "rgba(255,130,155,.38)"); g.addColorStop(1, "rgba(255,130,155,0)"); c.fillStyle = g; c.fill(); c.restore(); }
+    c.strokeStyle = fade(col); c.lineWidth = 3; c.shadowColor = "rgba(255,170,190,.8)"; c.shadowBlur = 10; c.stroke(); c.shadowBlur = 0;
+  };
+  let kk = 0; trace((i, x) => { if (x.ear < thr) kk++; return kk/(i + 1); }, 1, "rgba(255,159,176,A)", true);
+  trace((i, x) => x.ear, .45, "rgba(255,249,244,A)", false);
+  const l = b[b.length - 1], ly = h - 8 - Math.min(l.ear, .45)/.45*(h - 16), pr = 7 + Math.sin(now/300)*2;
+  c.fillStyle = "rgba(255,249,244,.25)"; c.beginPath(); c.arc(X(l), ly, pr + 6, 0, 7); c.fill(); c.fillStyle = "#FFF9F4"; c.beginPath(); c.arc(X(l), ly, 5, 0, 7); c.fill();
+}
+
+// ---------- MASTER LOOP (one requestAnimationFrame for everything) ----------
+let lt = performance.now(), lsy = scrollY, glw = -1;
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(.05, (now - lt)/1000), t = now/1000; lt = now;
+  E.energy = lerp(E.energy, E.tEnergy, dt*.8); E.glow = lerp(E.glow, E.tGlow, dt*.8); E.active = lerp(E.active, E.tActive, dt*.5);
+  E.mx = lerp(E.mx, E.tmx, .06); E.my = lerp(E.my, E.tmy, .06);
+  const sy = scrollY, dsy = sy - lsy; lsy = sy; E.sy = sy;
+  if (Math.abs(E.glow - glw) > .003) { glw = E.glow; $("glb").style.opacity = E.glow.toFixed(3); }
+  if (!RM) { sakura(t, dt, dsy); parallax(); if (!COARSE) tilt(); }
+  tweens(now);
+  if (cur === "monitor") { gauge(dt); chart(now); if (!RM) wave($("wave"), t, .3 + (E.energy - .5)*.9); }
+  else if (cur === "home" && !RM) wave($("wave2"), t, .75);
+}
+requestAnimationFrame(tick);
+
+route();
+
+</script>
+</body>
+</html>
